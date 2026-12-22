@@ -1,6 +1,6 @@
 import type { ReactNode, RefObject } from 'react';
 
-const cvPdf = '/Saadat-Rahman-CV.pdf';
+const cvPdf = '/assets//Saadat-Rahman-CV.pdf';
 const gh = 'https://github.com/MD-SAADAT-RAHMAN';
 
 const projects = [
