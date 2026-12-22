@@ -1,7 +1,10 @@
 import type { ReactNode, RefObject } from 'react';
 
-const cvPdf = '/assets//Saadat-Rahman-CV.pdf';
+const cvPdf = '/Saadat-Rahman-CV.pdf';
 const gh = 'https://github.com/MD-SAADAT-RAHMAN';
+const cvFileId = '1TAHj6eLXsoiLYvsAYPIYvfGjijYPGrp6';
+const cvOpenUrl = `https://drive.google.com/file/d/${cvFileId}/view?usp=sharing`;
+const cvDownloadUrl = `https://drive.google.com/uc?export=download&id=${cvFileId}`;
 
 const projects = [
   { name: 'Universal Charging Safety Interlock & Fault Detector', stack: 'Arduino, IoT, C++', repo: `${gh}/CSE360-Project--Universal-Charging-Safety-Interlock--Auto-Cutoff--and-Welded-Relay-Fault-Detector`, points: ['Sensor-fusion Battery Management System (Arduino Uno, MQ-2, DS18B20) detecting thermal runaway and VOC emissions in local EV batteries.', 'Non-blocking FSM via millis() timers and an EMA filter over 300ms telemetry to prevent false alarms.', 'Custom I2C and 1-Wire architecture for high-precision voltage monitoring (INA226) and automated fail-safe power cutoff.'] },
@@ -62,8 +65,8 @@ export default function CvDialog({ dialog }: { dialog: RefObject<HTMLDialogEleme
     <div className="no-print sticky top-0 z-10 flex flex-wrap items-center justify-between gap-2 border-b border-edge bg-panel/95 px-4 py-3 backdrop-blur">
       <p className="font-mono text-[11px] leading-[16px] tracking-[0.05em] text-cyan">CURRICULUM VITAE</p>
       <div className="flex flex-wrap gap-2">
-        <a href={cvPdf} download="Saadat-Rahman-CV.pdf" className={toolPrimary}>Download PDF  ↓</a>
-        <a href={cvPdf} target="_blank" rel="noreferrer" className={tool}>Open PDF  ↗</a>
+        <a href={cvDownloadUrl} target="_blank" rel="noreferrer" className={toolPrimary}>Download PDF  ↓</a>
+        <a href={cvOpenUrl} target="_blank" rel="noreferrer" className={tool}>Open PDF  ↗</a>
         <button type="button" onClick={() => window.print()} className={tool}>Print</button>
         <form method="dialog"><button autoFocus type="submit" className={tool} aria-label="Close CV preview">Close  ×</button></form>
       </div>
