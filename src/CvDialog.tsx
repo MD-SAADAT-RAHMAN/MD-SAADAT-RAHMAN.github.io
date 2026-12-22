@@ -81,7 +81,6 @@ export default function CvDialog({ dialog }: { dialog: RefObject<HTMLDialogEleme
           </div>
           <ul className={`${meta} flex flex-wrap gap-x-4 gap-y-1 text-[#131824]`}>
             <li><a className={contact} href="mailto:saadatahman@gmail.com">saadatahman@gmail.com</a></li>
-            <li><a className={contact} href="tel:+8801830203080">+880 18 3020 3080</a></li>
             <li><a className={contact} href={gh} target="_blank" rel="noreferrer">github.com/MD-SAADAT-RAHMAN</a></li>
             <li><a className={contact} href="https://www.linkedin.com/in/md-saadat-rahman/" target="_blank" rel="noreferrer">linkedin.com/in/md-saadat-rahman</a></li>
           </ul>
