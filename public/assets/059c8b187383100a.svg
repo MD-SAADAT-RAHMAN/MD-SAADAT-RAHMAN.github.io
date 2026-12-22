@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="200" height="100" viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Centered diagram">
+<path id="Schematic paths" d="M100 47L93.0014 44.2988M100 47L92.7451 49.7451M100 47L107.2 49.8M100 47L106.999 44.2988M100 47V57M100 47L93.8 50.8M100 47L106.275 50.7255M93.0014 44.2988L43 25M93.0014 44.2988L90 47L92.7451 49.7451M93.0014 44.2988L100 38L106.999 44.2988M100 75H172L157 25H43L26 75H100ZM26 75L92.7451 49.7451M92.7451 49.7451L93.8 50.8M107.2 49.8L172 75M107.2 49.8L110 47L106.999 44.2988M107.2 49.8L106.275 50.7255M157 25L106.999 44.2988M100 57V75M100 57L106.275 50.7255M100 57L93.8 50.8M100 75V84M93.8 50.8L69 66M106.275 50.7255L132 66" stroke-width="1.25" stroke="#92E7BE"/>
+<circle id="Network node" cx="43" cy="25" r="3" fill="#0C121C" stroke="#92E7BE"/>
+<circle id="Network node_2" cx="26" cy="75" r="3" fill="#0C121C" stroke="#92E7BE"/>
+<circle id="Network node_3" cx="157" cy="25" r="3" fill="#0C121C" stroke="#92E7BE"/>
+<circle id="Network node_4" cx="172" cy="75" r="3" fill="#0C121C" stroke="#92E7BE"/>
+<circle id="Network node_5" cx="100" cy="84" r="3" fill="#0C121C" stroke="#92E7BE"/>
+<circle id="Network node_6" cx="69" cy="66" r="3" fill="#0C121C" stroke="#92E7BE"/>
+<circle id="Network node_7" cx="132" cy="66" r="3" fill="#0C121C" stroke="#92E7BE"/>
+</g>
+</svg>
