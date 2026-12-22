@@ -407,7 +407,6 @@ function Contact({ onCv }: { onCv: () => void }) {
   const tiles = [
     { k: '02 / GITHUB', color: '#8ea5ff', v: 'MD-SAADAT-RAHMAN', href: github, external: true },
     { k: '03 / LINKEDIN', color: '#dba8fd', v: 'md-saadat-rahman', href: linkedin, external: true },
-    { k: '04 / PHONE', color: '#92e7be', v: '+880 18 3020 3080', href: 'tel:+8801830203080', external: false },
   ];
   return <section id="contact" aria-label="Contact" className="relative scroll-mt-[81px] bg-band py-[72px]">
     <WaveDivider />
@@ -430,8 +429,8 @@ function Contact({ onCv }: { onCv: () => void }) {
             <p className={monoSmall} style={{ color: t.color }}>{t.k}</p>
             <p className={`${cardHeading} break-all`}>{t.v}</p>
           </a>)}
-          <button type="button" onClick={onCv} className={tile}>
-            <p className={`${monoSmall} text-cyan`}>05 / RÉSUMÉ</p>
+          <button type="button" onClick={onCv} className={`${tile} sm:col-span-2`}>
+            <p className={`${monoSmall} text-cyan`}>04 / RÉSUMÉ</p>
             <p className={`${cardHeading} whitespace-pre-wrap`}>Preview CV  ↗</p>
           </button>
         </div>
