@@ -1,2 +1,4 @@
 # AgentPlat packages this default favicon directly from source without LFS hydration.
 favicon.png -filter -diff -merge -text
+# Served directly by GitHub Pages; the deploy workflow does not fetch LFS objects.
+Saadat-Rahman-CV.pdf -filter -diff -merge binary
