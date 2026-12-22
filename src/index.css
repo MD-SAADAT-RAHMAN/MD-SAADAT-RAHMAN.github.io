@@ -1,0 +1,144 @@
+@import 'tailwindcss';
+
+@font-face { font-family: 'Bricolage Grotesque:Bold'; src: url('https://static.figma.com/font/BricolageGrotesque_opsz_wdth_wght__1') format('woff2'); font-style: normal; font-weight: 700; font-display: swap; }
+@font-face { font-family: 'IBM Plex Mono:Medium'; src: url('https://static.figma.com/font/IBMPlexMono-Medium_3') format('woff2'); font-style: normal; font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Noto Sans Math:Regular'; src: url('https://static.figma.com/font/NotoSansMath-Regular_1') format('woff2'); font-style: normal; font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Noto Sans Symbols2:Regular'; src: url('https://static.figma.com/font/NotoSansSymbols2-Regular_5') format('woff2'); font-style: normal; font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Noto Sans Symbols:Medium'; src: url('https://static.figma.com/font/NotoSansSymbols-VF_2') format('woff2'); font-style: normal; font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Noto Sans:Medium'; src: url('https://static.figma.com/font/NotoSans-VF_3') format('woff2'); font-style: normal; font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans:Regular'; src: url('https://static.figma.com/font/PlusJakartaSans_wght__2') format('woff2'); font-style: normal; font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans:SemiBold'; src: url('https://static.figma.com/font/PlusJakartaSans_wght__2') format('woff2'); font-style: normal; font-weight: 600; font-display: swap; }
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans:Regular', system-ui, sans-serif;
+  --font-ui: 'Plus Jakarta Sans:SemiBold', system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque:Bold', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono:Medium', 'Noto Sans Math:Regular', 'Noto Sans Symbols2:Regular', 'Noto Sans Symbols:Medium', 'Noto Sans:Medium', monospace;
+  --color-base: #0a0d14;
+  --color-band: #0c121c;
+  --color-panel: #101620;
+  --color-chip: #151f2c;
+  --color-tint: #172d3c;
+  --color-edge: #28374a;
+  --color-fg: #eff4f8;
+  --color-copy: #adbccd;
+  --color-muted: #8597ae;
+  --color-cyan: #75e7ff;
+  --color-periwinkle: #8ea5ff;
+  --color-ink: #081218;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body { background: var(--color-base); color: var(--color-fg); }
+
+  /* Arcade HUD variable mode: lime + amber accents replace cyan + periwinkle site-wide. */
+  html[data-mode='arcade'] {
+    --color-cyan: #b8f34a;
+    --color-periwinkle: #ffc287;
+    --color-tint: #1d2914;
+    --color-ink: #0d1404;
+  }
+  .arcade-scanlines {
+    background: repeating-linear-gradient(0deg, transparent 0 3px, #b8f34a0a 3px 4px);
+    animation: scan-drift 6s linear infinite;
+  }
+  .font-display { font-variation-settings: "opsz" 14, "wdth" 100; }
+  .font-mono { font-weight: 500; }
+  .glyph { font-variation-settings: "CTGR" 0, "wdth" 100; }
+
+  /* Scroll reveals — content stays visible unless SiteMotion has enabled motion. */
+  .motion-ready [data-reveal]:not(.is-revealed),
+  .motion-ready [data-reveal-group]:not(.is-revealed) > * { opacity: 0; }
+  .motion-ready [data-reveal].is-revealed,
+  .motion-ready [data-reveal-group].is-revealed > * { animation: reveal-up 0.75s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+  .motion-ready [data-reveal-group].is-revealed > :nth-child(2) { animation-delay: 80ms; }
+  .motion-ready [data-reveal-group].is-revealed > :nth-child(3) { animation-delay: 160ms; }
+  .motion-ready [data-reveal-group].is-revealed > :nth-child(4) { animation-delay: 240ms; }
+  .motion-ready [data-reveal-group].is-revealed > :nth-child(5) { animation-delay: 320ms; }
+  .motion-ready [data-reveal-group].is-revealed > :nth-child(n + 6) { animation-delay: 400ms; }
+
+  @media print {
+    #root > :not(dialog) { display: none !important; }
+    dialog[open] { position: static; border: 0; padding: 0; margin: 0; background: none; width: auto; max-width: none; height: auto; max-height: none; overflow: visible; }
+    dialog .no-print { display: none !important; }
+    .cv-frame { padding: 0 !important; }
+    .cv-sheet { box-shadow: none !important; padding: 0 !important; border-radius: 0 !important; }
+    .cv-cols { grid-template-columns: 1fr 230px !important; }
+  }
+
+  .cv-dialog[open] { animation: cv-in 260ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .cv-dialog[open]::backdrop { animation: cv-fade 260ms ease-out; }
+
+  /* Timeline dots light up as the drawn line reaches them. */
+  .timeline-dot[data-lit] { border-color: var(--color-cyan); background: var(--color-cyan); box-shadow: 0 0 10px var(--color-cyan); }
+
+  /* Semester blocks fill one by one after the honors card is revealed. */
+  .motion-ready [data-reveal]:not(.is-revealed) .semester-block { opacity: 0.15; }
+  .motion-ready [data-reveal].is-revealed .semester-block { animation: semester-fill 360ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards; animation-delay: calc(500ms + var(--i) * 130ms); }
+
+  /* Skill chips drift gently. */
+  .motion-ready .skill-chip { animation: chip-drift 6s ease-in-out infinite; }
+
+  .type-caret { animation: caret-blink 1s steps(1) infinite; }
+  .type-caret--idle { opacity: 0.8; }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Unlayered so it wins over Tailwind transition utilities: magnetic controls ease back into place. */
+[data-magnetic] {
+  transition-property: color, background-color, border-color, opacity, transform;
+  transition-duration: 150ms, 150ms, 150ms, 150ms, 260ms;
+  transition-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(28px); }
+}
+
+@keyframes scan-drift {
+  to { background-position: 0 40px; }
+}
+
+@keyframes cv-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.97); }
+}
+
+@keyframes cv-fade {
+  from { opacity: 0; }
+}
+
+@keyframes semester-fill {
+  from { opacity: 0.15; transform: scaleY(0.4); }
+}
+
+@keyframes chip-drift {
+  0%, 100% { transform: translate(0, 0); }
+  33% { transform: translate(1.5px, -2px); }
+  66% { transform: translate(-1.5px, 1.5px); }
+}
+
+@keyframes caret-blink {
+  50% { opacity: 0; }
+}
