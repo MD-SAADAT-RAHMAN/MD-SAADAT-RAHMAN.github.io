@@ -227,7 +227,7 @@ const stats: { label: string; value: ReactNode; sub: string }[] = [
   { label: 'CGPA', value: <><CountUp to={3.91} decimals={2} /><span className="font-sans text-[13px] font-normal tracking-normal text-muted"> / 4.00</span></>, sub: 'BRAC University' },
   { label: 'HONORS', value: <><CountUp to={8} />× VC List</>, sub: 'Plus Dean’s List & scholarship' },
   { label: 'RESEARCH', value: 'CAMFM GPU', sub: 'CUDA mesh formation' },
-  { label: 'TEACHING', value: 'CSE TA', sub: 'Aug 2025 – Jan 2026' },
+  { label: 'TEACHING', value: 'CSE ST', sub: 'Aug 2025 – Jan 2026' },
 ];
 
 function StatsStrip() {
@@ -363,7 +363,7 @@ function Experience() {
       <ScrollTimeline items={[
         <div data-reveal className={`${card} flex flex-col gap-[10px] p-6`}>
           <p className={`${monoSmall} text-periwinkle whitespace-pre-wrap`}>WORK  /  Aug 2025 – Jan 2026</p>
-          <h3 className="font-display text-[25px] leading-[28px] font-bold tracking-[-0.025em] text-fg">Student Tutor / Teaching Assistant</h3>
+          <h3 className="font-display text-[25px] leading-[28px] font-bold tracking-[-0.025em] text-fg">Student Tutor</h3>
           <p className="font-sans text-[15px] leading-[24px] text-copy">Dept. of CSE, BRAC University</p>
         </div>,
         <div data-reveal className={`${card} flex flex-col gap-[10px] p-6`}>
