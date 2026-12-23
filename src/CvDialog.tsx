@@ -2,7 +2,7 @@ import type { ReactNode, RefObject } from 'react';
 
 const cvPdf = '/Saadat-Rahman-CV.pdf';
 const gh = 'https://github.com/MD-SAADAT-RAHMAN';
-const cvFileId = '1TAHj6eLXsoiLYvsAYPIYvfGjijYPGrp6';
+const cvFileId = '1qPeNymbgaVd7xyRPrYGTgNmgr9TI91kN';
 const cvOpenUrl = `https://drive.google.com/file/d/${cvFileId}/view?usp=sharing`;
 const cvDownloadUrl = `https://drive.google.com/uc?export=download&id=${cvFileId}`;
 
